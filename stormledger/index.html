@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StormLedger FL — Free Florida Property Claim Deadline Clock &amp; Organizer</title>
+<meta name="description" content="Free, private tool for Florida homeowners: claim deadline clock based on current Florida statutes, hurricane deductible check, claim log, and request letters. Your data stays on your device.">
+<link rel="canonical" href="https://yourethestandard.github.io/stormledger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StormLedger FL — Free Florida Claim Deadline Clock">
+<meta property="og:description" content="Free, private tool for Florida homeowners with a property insurance claim: deadline clock, hurricane deductible check, claim log and request letters.">
+<meta property="og:url" content="https://yourethestandard.github.io/stormledger/">
+<meta property="og:image" content="https://yourethestandard.github.io/stormledger/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#14202b;--muted:#5b6b78;--line:#d9e1e7;--bg:#f6f8f9;--card:#fff;--accent:#0b5e7a;--accent2:#e8f3f7;--warn:#9a3b00;--warnbg:#fff3e8;--ok:#1d6b3a;--okbg:#e9f6ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.2px}
+header p{margin:6px 0 0;color:#c9d6df;font-size:.95rem;max-width:46rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink)}
+nav button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:52rem;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1rem;margin:16px 0 6px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid #b9c6cf;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin:12px 8px 0 0;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.past{background:#fde8e8;color:#8f1d1d}.soon{background:var(--warnbg);color:var(--warn)}.later{background:var(--okbg);color:var(--ok)}
+.note{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:.92rem;margin-top:12px}
+.warnbox{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin-top:12px}
+.big{font-size:1.6rem;font-weight:800}
+.law{color:var(--muted);font-size:.82rem}
+pre.letter{white-space:pre-wrap;background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:14px;font:15px/1.55 Georgia,serif}
+footer{max-width:52rem;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:.82rem}
+footer a,.card a{color:var(--accent)}
+.logitem{border-bottom:1px solid var(--line);padding:8px 0}
+.logitem b{display:block}
+.hero{display:block}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:.95rem}
+.tip b{color:#7a5a00}
+@media print{header,nav,.btn,footer,.noprint{display:none!important}section{display:none!important}section.printme{display:block!important}.card{border:0}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div>
+  <h1>StormLedger FL</h1>
+  <p>Keep your Florida home insurance claim on track. A free deadline clock based on current Florida law, a hurricane deductible check, a claim log, and request letters. No account. Everything stays on this device.</p>
+</div></div></header>
+<nav role="tablist" id="tabs">
+  <button role="tab" data-tab="clock" aria-selected="true">Deadline clock</button>
+  <button role="tab" data-tab="deduct">Deductible check</button>
+  <button role="tab" data-tab="log">Claim log</button>
+  <button role="tab" data-tab="letters">Letters</button>
+  <button role="tab" data-tab="help">Free help</button>
+  <button role="tab" data-tab="binder">Claim Binder</button>
+</nav>
+<main>
+
+<section id="clock" class="on">
+  <div class="tip"><div><b>Tip:</b> Write down the day the damage happened first. Every Florida claim clock starts from that date.</div></div>
+  <div class="card">
+    <h2>Your claim dates</h2>
+    <p class="hint">Enter what you know. Leave the rest blank. Dates save automatically on this device.</p>
+    <label for="dLoss">Date of loss <span class="hint">(the day the damage happened)</span></label>
+    <input type="date" id="dLoss">
+    <div class="row">
+      <div><label for="dNotice">Date you reported the claim <span class="hint">(insurer got notice)</span></label><input type="date" id="dNotice"></div>
+      <div><label for="dPOL">Date insurer got your proof-of-loss <span class="hint">(if any)</span></label><input type="date" id="dPOL"></div>
+    </div>
+    <div class="row">
+      <div><label for="dComm">Date of your last written message to insurer</label><input type="date" id="dComm"></div>
+      <div><label for="dEst">Date the adjuster's estimate was made <span class="hint">(if known)</span></label><input type="date" id="dEst"></div>
+    </div>
+    <label for="eoDays">Did Florida OIR issue an order extending claim deadlines? <span class="hint">(happens after some declared emergencies)</span></label>
+    <select id="eoDays"><option value="0">No / not sure</option><option value="30">Yes — extended (up to 30 extra days allowed)</option></select>
+    <button class="btn" id="calcBtn">Show my deadlines</button>
+    <button class="btn ghost" id="icsBtn">Add to my calendar (.ics)</button>
+  </div>
+  <div class="card" id="clockOut" hidden>
+    <h2>Deadlines</h2>
+    <div id="clockTable"></div>
+    <div class="warnbox"><b>Use the earlier date when in doubt.</b> When a period lands on a weekend or holiday, don't count on an automatic extension. Act several days early and keep proof of delivery (email, certified mail, or the insurer's portal receipt).</div>
+  </div>
+</section>
+
+<section id="deduct">
+  <div class="tip"><div><b>Tip:</b> Most no-pay closures after Milton were under the deductible. Check the math before you wait on a check.</div></div>
+  <div class="card">
+    <h2>Will my hurricane claim clear the deductible?</h2>
+    <p class="hint">Florida insurers must offer hurricane deductibles of $500, 2%, 5% and 10% of the dwelling limit (some exceptions for high-value homes). The hurricane deductible applies once per calendar year across hurricanes with the same insurer.</p>
+    <div class="row">
+      <div><label for="dwell">Dwelling coverage limit (Coverage A) $</label><input type="number" id="dwell" min="0" step="1000" placeholder="250000"></div>
+      <div><label for="dType">Hurricane deductible on your declarations page</label>
+        <select id="dType"><option value="p2">2% of dwelling</option><option value="p5">5% of dwelling</option><option value="p10">10% of dwelling</option><option value="f500">$500 flat</option><option value="other">Other dollar amount</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="dOther">Other deductible amount $ <span class="hint">(only if "Other")</span></label><input type="number" id="dOther" min="0"></div>
+      <div><label for="dUsed">Hurricane deductible already used this calendar year $ <span class="hint">(earlier hurricane, same insurer)</span></label><input type="number" id="dUsed" min="0" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="dAop">Your all-other-perils deductible $</label><input type="number" id="dAop" min="0" placeholder="1000"></div>
+      <div><label for="dDamage">Your repair estimate $ <span class="hint">(get a written contractor estimate)</span></label><input type="number" id="dDamage" min="0"></div>
+    </div>
+    <button class="btn" id="dedBtn">Check</button>
+    <div id="dedOut"></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="tip"><div><b>Tip:</b> If it isn't written down, it didn't happen. Log every call the same day, with the adjuster's license number.</div></div>
+  <div class="card noprint">
+    <h2>Claim log</h2>
+    <p class="hint">Write down every call, email, letter and visit the same day it happens. Florida law requires the insurer's adjuster to give you their name and state license number, and every later message about the claim must include the name and license number of the adjuster sending it.</p>
+    <div class="row">
+      <div><label for="lDate">Date</label><input type="date" id="lDate"></div>
+      <div><label for="lType">Type</label><select id="lType"><option>Phone call</option><option>Email</option><option>Letter / mail</option><option>Portal upload</option><option>Inspection / visit</option><option>Payment received</option><option>Other</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="lWho">Who <span class="hint">(name, role)</span></label><input id="lWho" placeholder="Jane Doe, field adjuster"></div>
+      <div><label for="lLic">Adjuster license # <span class="hint">(if given)</span></label><input id="lLic" placeholder="W123456"></div>
+    </div>
+    <label for="lWhat">What was said or sent / what they promised and by when</label>
+    <textarea id="lWhat"></textarea>
+    <button class="btn" id="addLog">Add entry</button>
+    <button class="btn ghost" id="printLog">Print log</button>
+    <button class="btn ghost" id="expBtn">Save backup file</button>
+    <label class="btn ghost" style="display:inline-block">Load backup<input type="file" id="impFile" accept=".json" hidden></label>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Entries</h3><div id="logList"><p class="hint">No entries yet.</p></div></div>
+</section>
+
+<section id="letters">
+  <div class="tip"><div><b>Tip:</b> Ask in writing. A letter with the statute in it is hard to ignore.</div></div>
+  <div class="card noprint">
+    <h2>Request letters</h2>
+    <p class="hint">Fill in your details once. Pick a letter. Copy it into an email or print it. Send in writing and keep a copy.</p>
+    <div class="row">
+      <div><label for="fName">Your name</label><input id="fName"></div>
+      <div><label for="fAddr">Insured property address</label><input id="fAddr"></div>
+    </div>
+    <div class="row">
+      <div><label for="fIns">Insurance company</label><input id="fIns"></div>
+      <div><label for="fPol">Policy number</label><input id="fPol"></div>
+    </div>
+    <div class="row">
+      <div><label for="fClaim">Claim number</label><input id="fClaim"></div>
+      <div><label for="fContact">Your phone / email</label><input id="fContact"></div>
+    </div>
+    <label for="lPick">Letter</label>
+    <select id="lPick">
+      <option value="notice">1. Written notice of claim</option>
+      <option value="estimate">2. Request copy of the adjuster's detailed estimate</option>
+      <option value="explain">3. Request written explanation of denial / partial payment</option>
+      <option value="adjuster">4. Request adjuster name and license number</option>
+      <option value="supp">5. Notice of supplemental claim</option>
+    </select>
+    <label for="fExtra">Details to include <span class="hint">(what was damaged, dates, amounts)</span></label>
+    <textarea id="fExtra"></textarea>
+    <button class="btn" id="makeLetter">Make letter</button>
+    <button class="btn ghost" id="copyLetter">Copy</button>
+    <button class="btn ghost" id="printLetter">Print</button>
+  </div>
+  <div class="card"><pre class="letter" id="letterOut">Your letter will appear here.</pre></div>
+</section>
+
+<section id="help">
+  <div class="tip"><div><b>Tip:</b> The state helps for free. Call DFS before you sign anything with anybody.</div></div>
+  <div class="card">
+    <h2>Free official help (call these before you pay anyone)</h2>
+    <table>
+      <tr><th>What</th><th>How</th></tr>
+      <tr><td><b>Florida DFS Consumer Helpline</b> — the state's Division of Consumer Services says it will advocate for you for free.</td><td>1-877-693-5236 (1-877-MY-FL-CFO)<br>Out of state: 850-413-5818<br><a href="https://www.myfloridacfo.com/division/consumers" target="_blank" rel="noopener">myfloridacfo.com/division/consumers</a></td></tr>
+      <tr><td><b>DFS residential property mediation</b> — the insurer pays the mediator's fee. The dispute must be $500 or more after the deductible.</td><td><a href="https://www.myfloridacfo.com/Division/Consumers/Mediation/default.htm" target="_blank" rel="noopener">DFS Mediation page</a> (online request or Form DFS-I0-2082)</td></tr>
+      <tr><td><b>Report a claim-handling problem to OIR</b></td><td><a href="https://floir.gov/home/hurricane-milton" target="_blank" rel="noopener">floir.gov</a> (look for the "report an issue with a claim" link)</td></tr>
+      <tr><td><b>United Policyholders</b> — nonprofit with free claim guides</td><td><a href="https://uphelp.org" target="_blank" rel="noopener">uphelp.org</a></td></tr>
+    </table>
+    <h3>If you hire help</h3>
+    <ul>
+      <li><b>Public adjusters</b> must be licensed. Fees are capped by law: 10% of payments for claims from a declared state of emergency during the first year after the declaration, and 20% otherwise. Lower caps apply when the insurer pays or commits early. <span class="law">§ 626.854(11)(b), Fla. Stat.</span></li>
+      <li>You can cancel a public adjuster contract without penalty within 10 days after signing it. <span class="law">§ 626.854(7)</span></li>
+      <li>Before suing, you must give written notice of intent to litigate through DFS at least 10 business days before filing suit, and only after the insurer has made a coverage decision. <span class="law">§ 627.70152(3)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="binder">
+  <div class="tip"><div><b>Tip:</b> Paper doesn't run out of battery after a storm. Keep one binder for the whole claim.</div></div>
+  <div class="card">
+    <h2>StormLedger Claim Binder — $12</h2>
+    <p>A printable binder that turns a messy claim into one organized file you hand to the adjuster, a mediator or a lawyer.</p>
+    <ul>
+      <li>Florida claim deadline worksheet with the statute behind each date</li>
+      <li>Room-by-room damage photo log and contents inventory sheets</li>
+      <li>Call and contact log, expense and receipt tracker (hotel, meals, tarps)</li>
+      <li>Five request letter templates (the same ones as this tool, ready to fill by hand)</li>
+      <li>Mediation prep sheet and a denial-letter checklist</li>
+    </ul>
+    <a class="btn" id="buyLink" href="#" aria-disabled="true">Get the Binder — $12</a>
+    <p class="hint" id="buyNote">Checkout link coming soon.</p>
+    <div class="note">The tool on this page stays free. If it helped you, the Binder or a tip keeps it updated when Florida law changes.</div>
+  </div>
+</section>
+
+  <div class="card" id="offerBox" hidden><h3 style="margin-top:0">Your file: <span id="offerName"></span></h3><p class="hint">If the download didn't start, copy this text and save it as a file with that name.</p><textarea id="offerText" readonly style="min-height:140px;font:12px monospace"></textarea><button class="btn" id="offerCopy">Copy</button></div>
+</main>
+<div id="toast" hidden role="status" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14202b;color:#fff;padding:10px 16px;border-radius:8px;z-index:9;max-width:90vw"></div>
+<footer>
+  <p><b>Self-help information, not legal advice or claim representation.</b> StormLedger FL is a publication and organizer you use yourself. It does not prepare, file or negotiate any claim for you, and it is not a public adjuster or law firm. Laws change. Check the cited statute at <a href="https://www.flsenate.gov/Laws/Statutes" target="_blank" rel="noopener">flsenate.gov</a> before you rely on a date. Statutes last checked: November 30, 2026 (2025 Florida Statutes).</p>
+  <p>Privacy: nothing you type leaves this device. There are no accounts, trackers or servers.</p>
+  <p>StormLedger FL is part of <a href="https://yourethestandard.github.io/">You're The Standard</a>.</p>
+</footer>
+
+<script id="core">
+// ---- Pure date logic (tested separately) ----
+var SL = (function(){
+  function parse(s){ if(!s) return null; var p=s.split('-'); if(p.length!==3) return null; var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return isNaN(d)?null:d; }
+  function fmt(d){ return d? d.toISOString().slice(0,10):''; }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setUTCDate(x.getUTCDate()+n); return x; }
+  // Add months; if the target day does not exist, use the last day of that month (the earlier, safer date).
+  function addMonths(d,m){ var y=d.getUTCFullYear(), mo=d.getUTCMonth()+m, day=d.getUTCDate();
+    var t=new Date(Date.UTC(y,mo,1)); var last=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();
+    t.setUTCDate(Math.min(day,last)); return t; }
+  function isWeekend(d){ var w=d.getUTCDay(); return w===0||w===6; }
+  // Subtract n business days (Mon-Fri). Legal holidays are not removed; the UI warns about this.
+  function subBusinessDays(d,n){ var x=new Date(d.getTime()); while(n>0){ x=addDays(x,-1); if(!isWeekend(x)) n--; } return x; }
+  function addBusinessDays(d,n){ var x=new Date(d.getTime()); while(n>0){ x=addDays(x,1); if(!isWeekend(x)) n--; } return x; }
+  function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+  function deadlines(inp){
+    var out=[], loss=parse(inp.loss), notice=parse(inp.notice), pol=parse(inp.pol), comm=parse(inp.comm), est=parse(inp.est), ext=+inp.ext||0;
+    if(loss){
+      out.push({key:'notice1y', who:'You', what:'Last day to give the insurer notice of a new or reopened claim (1 year after date of loss)', date:addMonths(loss,12), law:'§ 627.70132(2)'});
+      out.push({key:'supp18', who:'You', what:'Last day to give notice of a supplemental claim (18 months after date of loss)', date:addMonths(loss,18), law:'§ 627.70132(2)'});
+      var suit=addMonths(loss,60);
+      out.push({key:'suit5y', who:'You', what:'Deadline to file a lawsuit for breach of the property insurance contract (5 years from date of loss)', date:suit, law:'§ 95.11(2)(e)'});
+      out.push({key:'noi', who:'You', what:'Latest day to file the Notice of Intent to Litigate with DFS so suit can be filed by the 5-year deadline (10 business days before suit; weekends excluded, holidays not — go earlier)', date:subBusinessDays(suit,10), law:'§ 627.70152(3)(a)'});
+    }
+    if(notice){
+      out.push({key:'pay60', who:'Insurer', what:'Insurer must pay or deny the claim (or a portion) — 60 days after it received notice'+(ext?' plus up to '+ext+' days if OIR ordered an extension':''), date:addDays(notice,60+ext), law:'§ 627.70131(7)(a), (5)(a)'});
+    }
+    if(pol){
+      out.push({key:'invest7', who:'Insurer', what:'Insurer must begin its investigation — 7 days after receiving proof-of-loss statements', date:addDays(pol,7), law:'§ 627.70131(3)(a)'});
+      out.push({key:'inspect30', who:'Insurer', what:'Any physical inspection must happen within 30 days after the insurer received proof-of-loss statements', date:addDays(pol,30), law:'§ 627.70131(3)(b)'});
+    }
+    if(comm){
+      out.push({key:'ack7', who:'Insurer', what:'Insurer must review and acknowledge your written communication — 7 calendar days', date:addDays(comm,7), law:'§ 627.70131(1)(a)'});
+    }
+    if(est){
+      out.push({key:'est7', who:'Insurer', what:'Insurer must send you a copy of any detailed estimate — 7 days after the adjuster generates it', date:addDays(est,7), law:'§ 627.70131(3)(e)'});
+    }
+    out.sort(function(a,b){return a.date-b.date;});
+    return out;
+  }
+  function deductible(inp){
+    var dwell=+inp.dwell||0, used=+inp.used||0, aop=+inp.aop||0, dmg=+inp.damage||0, ded;
+    if(inp.type==='p2') ded=dwell*0.02; else if(inp.type==='p5') ded=dwell*0.05; else if(inp.type==='p10') ded=dwell*0.10; else if(inp.type==='f500') ded=500; else ded=+inp.other||0;
+    var remaining=Math.max(ded-used,0);
+    // Later hurricane in the same calendar year: greater of remaining hurricane deductible or the all-other-perils deductible.
+    var applies = used>0 ? Math.max(remaining,aop) : ded;
+    return {deductible:ded, applies:applies, overBy:dmg-applies, estNet:Math.max(dmg-applies,0)};
+  }
+  function ics(items){
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StormLedger FL//EN','CALSCALE:GREGORIAN'];
+    var stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+    items.forEach(function(it,i){ var d=fmt(it.date).replace(/-/g,''), e=fmt(addDays(it.date,1)).replace(/-/g,'');
+      L.push('BEGIN:VEVENT','UID:sl-'+it.key+'-'+d+'@stormledger','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,
+        'SUMMARY:'+('Claim deadline ('+it.who+'): '+it.what).replace(/[,;]/g,' ').slice(0,180),'DESCRIPTION:'+it.law.replace(/[,;]/g,' '),
+        'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:Claim deadline in 7 days','END:VALARM','END:VEVENT'); });
+    L.push('END:VCALENDAR'); return L.join('\r\n');
+  }
+  return {parse:parse,fmt:fmt,addDays:addDays,addMonths:addMonths,subBusinessDays:subBusinessDays,addBusinessDays:addBusinessDays,daysBetween:daysBetween,deadlines:deadlines,deductible:deductible,ics:ics};
+})();
+if(typeof module!=='undefined') module.exports=SL;
+</script>
+
+<script>
+(function(){
+  var store={get:function(k,d){try{var v=localStorage.getItem('sl_'+k);return v?JSON.parse(v):d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem('sl_'+k,JSON.stringify(v));}catch(e){}}};
+  var $=function(id){return document.getElementById(id);};
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function today(){var t=new Date();return new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()));}
+  function say(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(say.t);say.t=setTimeout(function(){t.hidden=true;},4000);}
+  // Downloads can be blocked inside some app viewers, so also show the text with a Copy button.
+  function offer(text,name,type){try{var blob=new Blob([text],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){}
+    $('offerName').textContent=name;$('offerText').value=text;$('offerBox').hidden=false;$('offerBox').scrollIntoView({behavior:'smooth'});}
+  function longDate(d){return d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',year:'numeric',month:'long',day:'numeric'});}
+
+  // Tabs
+  var tabs=document.querySelectorAll('#tabs button');
+  tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b);});document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id===b.dataset.tab);});window.scrollTo(0,0);});});
+
+  // Persisted fields
+  var fields=['dLoss','dNotice','dPOL','dComm','dEst','eoDays','dwell','dType','dOther','dUsed','dAop','dDamage','fName','fAddr','fIns','fPol','fClaim','fContact','fExtra','lPick'];
+  var saved=store.get('fields',{});
+  fields.forEach(function(id){var el=$(id); if(saved[id]!=null) el.value=saved[id]; el.addEventListener('change',function(){saved[id]=el.value;store.set('fields',saved);});});
+
+  function inputs(){return {loss:$('dLoss').value,notice:$('dNotice').value,pol:$('dPOL').value,comm:$('dComm').value,est:$('dEst').value,ext:$('eoDays').value};}
+  function renderClock(){
+    var items=SL.deadlines(inputs());
+    if(!items.length){say('Enter at least the date of loss.');return null;}
+    var now=today(), h='<table><tr><th>Date</th><th>Who</th><th>What</th></tr>';
+    items.forEach(function(it){var dd=SL.daysBetween(now,it.date), cls=dd<0?'past':(dd<=30?'soon':'later'), lab=dd<0?(-dd)+' days ago':(dd===0?'TODAY':dd+' days left');
+      h+='<tr><td><b>'+longDate(it.date)+'</b><br><span class="pill '+cls+'">'+lab+'</span></td><td>'+it.who+'</td><td>'+esc(it.what)+'<br><span class="law">'+it.law+', Fla. Stat.</span></td></tr>';});
+    h+='</table>';
+    $('clockTable').innerHTML=h; $('clockOut').hidden=false; $('clockOut').scrollIntoView({behavior:'smooth'});
+    return items;
+  }
+  $('calcBtn').addEventListener('click',renderClock);
+  $('icsBtn').addEventListener('click',function(){var items=renderClock(); if(!items) return;
+    offer(SL.ics(items),'florida-claim-deadlines.ics','text/calendar');});
+  if(saved.dLoss) renderClock();
+
+  // Deductible
+  $('dedBtn').addEventListener('click',function(){
+    var r=SL.deductible({dwell:$('dwell').value,type:$('dType').value,other:$('dOther').value,used:$('dUsed').value,aop:$('dAop').value,damage:$('dDamage').value});
+    var h='<div class="note">Hurricane deductible: <b>'+money(r.deductible)+'</b><br>Deductible that applies to this loss: <b>'+money(r.applies)+'</b></div>';
+    if(r.overBy>0) h+='<p class="big" style="color:var(--ok)">Above deductible by '+money(r.overBy)+'</p><p>Rough most-you-could-be-paid before depreciation, limits and exclusions: <b>'+money(r.estNet)+'</b>. Report the claim in writing and start your log.</p>';
+    else h+='<p class="big" style="color:var(--warn)">Below deductible by '+money(-r.overBy)+'</p><p>On these numbers the insurer would likely close the claim without payment. You may still report it so the damage is on record, especially if more damage may show up later (you have 1 year from the loss to report, 18 months for a supplemental claim). If another hurricane hits this calendar year, the deductible already used counts toward it.</p>';
+    h+='<p class="law">§ 627.701(3)(a), (5)(a), Fla. Stat. Estimate only — your policy wording controls.</p>';
+    $('dedOut').innerHTML=h;
+  });
+
+  // Log
+  var log=store.get('log',[]);
+  function renderLog(){ if(!log.length){$('logList').innerHTML='<p class="hint">No entries yet.</p>';return;}
+    var s=log.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+    $('logList').innerHTML=s.map(function(e){return '<div class="logitem"><b>'+esc(e.date)+' — '+esc(e.type)+(e.who?' — '+esc(e.who):'')+(e.lic?' (lic. '+esc(e.lic)+')':'')+'</b>'+esc(e.what)+' <a href="#" data-del="'+e.id+'" class="noprint">delete</a></div>';}).join('');
+  }
+  $('lDate').value=SL.fmt(today());
+  $('addLog').addEventListener('click',function(){ if(!$('lWhat').value.trim()){say('Write what happened first.');return;}
+    log.push({id:Date.now(),date:$('lDate').value,type:$('lType').value,who:$('lWho').value,lic:$('lLic').value,what:$('lWhat').value}); store.set('log',log); $('lWhat').value=''; renderLog();});
+  $('logList').addEventListener('click',function(ev){var id=ev.target.getAttribute('data-del'); if(!id) return; ev.preventDefault(); log=log.filter(function(e){return String(e.id)!==id;}); store.set('log',log); renderLog(); say('Entry deleted.');});
+  function printSection(id){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('printme',s.id===id);}); try{window.print();}catch(e){} say('If nothing printed, use your browser menu: Share or Print.');}
+  $('printLog').addEventListener('click',function(){printSection('log');});
+  $('expBtn').addEventListener('click',function(){offer(JSON.stringify({fields:saved,log:log},null,2),'stormledger-backup-'+SL.fmt(today())+'.json','application/json');});
+  $('impFile').addEventListener('change',function(){var f=this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){try{var d=JSON.parse(rd.result); saved=d.fields||{}; log=d.log||[]; store.set('fields',saved); store.set('log',log); location.reload();}catch(e){say('That file is not a StormLedger backup.');}}; rd.readAsText(f);});
+  renderLog();
+
+  // Letters
+  function v(id,ph){var x=$(id).value.trim(); return x||'['+ph+']';}
+  function letter(){
+    var k=$('lPick').value, d=longDate(today()), head=v('fName','Your name')+'\n'+v('fAddr','Property address')+'\n'+v('fContact','Phone / email')+'\n\n'+d+'\n\n'+v('fIns','Insurance company')+'\nClaims Department\n\nRe: Policy No. '+v('fPol','Policy number')+'; Claim No. '+v('fClaim','Claim number (if assigned)')+'\nInsured property: '+v('fAddr','Property address')+'\n\n';
+    var extra=$('fExtra').value.trim(), sign='\n\nPlease reply in writing to the contact information above.\n\nSincerely,\n\n'+v('fName','Your name');
+    var loss=$('dLoss').value?longDate(SL.parse($('dLoss').value)):'[date of loss]';
+    var body={
+      notice:'Dear Claims Department:\n\nThis letter is written notice of a claim under the policy above for loss or damage to the insured property that occurred on '+loss+'.\n\n'+(extra||'[Describe what was damaged and how.]')+'\n\nPlease acknowledge receipt, assign a claim number if one has not been assigned, and tell me in writing what documents you need from me. Please also provide the name and Florida license number of the adjuster assigned to this claim.',
+      estimate:'Dear Claims Department:\n\nPlease send me a copy of every detailed estimate of the amount of loss prepared for this claim, including any estimate prepared by a field, desk or independent adjuster. Section 627.70131(3)(e), Florida Statutes, requires the insurer to send the policyholder a copy of any detailed estimate within 7 days after it is generated.'+(extra?'\n\n'+extra:''),
+      explain:'Dear Claims Department:\n\nI received your decision on this claim. To the extent the claim has been denied in whole or in part, or paid in an amount less than your detailed estimate, please provide a written explanation of the basis in the policy for the decision, in relation to the facts or applicable law, as required by section 627.70131(7)(a), Florida Statutes. Please identify each policy provision you rely on.'+(extra?'\n\n'+extra:''),
+      adjuster:'Dear Claims Department:\n\nPlease provide in writing the name and Florida license number of each adjuster who has inspected or is handling this claim. Section 627.70131(3)(b)–(c), Florida Statutes, requires an adjuster who physically inspects the property to provide this information, and requires later communications about the claim to include the communicating adjuster\'s name and license number.'+(extra?'\n\n'+extra:''),
+      supp:'Dear Claims Department:\n\nThis letter is written notice of a supplemental claim for additional loss or damage from the same peril as the claim above (date of loss: '+loss+').\n\n'+(extra||'[Describe the additional damage or repair costs, when you found them, and attach estimates/photos.]')+'\n\nPlease acknowledge receipt and advise in writing what additional information you need.'
+    }[k];
+    return head+body+sign;
+  }
+  $('makeLetter').addEventListener('click',function(){$('letterOut').textContent=letter();});
+  $('copyLetter').addEventListener('click',function(){var t=$('letterOut').textContent; if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say('Copied.');},function(){say('Press and hold the letter text to copy it.');});} else say('Press and hold the letter text to copy it.');});
+  $('printLetter').addEventListener('click',function(){printSection('letters');});
+
+  $('offerCopy').addEventListener('click',function(){var t=$('offerText').value;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){say('Copied.');},function(){$('offerText').select();say('Text selected — copy it.');});}});
+  // Checkout link (set once the Payhip product exists)
+  var BUY_URL='https://payhip.com/b/Ki314';
+  if(BUY_URL){$('buyLink').href=BUY_URL;$('buyLink').removeAttribute('aria-disabled');$('buyNote').textContent='Instant PDF download. Secure checkout by Payhip.';}
+  else $('buyLink').addEventListener('click',function(e){e.preventDefault();});
+})();
+</script>
+</body>
+</html>
